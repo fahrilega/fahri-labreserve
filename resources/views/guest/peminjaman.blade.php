@@ -1,8 +1,4 @@
-<<<<<<< HEAD
 @extends('layouts.app')
-=======
-@extends('guest.layout')
->>>>>>> master
 
 @section('title', 'Form Pengajuan Peminjaman Lab')
 

@@ -2,9 +2,12 @@
 
 namespace App\Http\Controllers;
 
+use App\Mail\PeminjamanNotifMail;
 use App\Models\Lab;
 use App\Models\Peminjaman;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Mail;
 
 class PeminjamanController extends Controller
 {
@@ -19,7 +22,7 @@ class PeminjamanController extends Controller
     public function guestIndex()
     {
         $peminjamans = Peminjaman::with('lab')->latest()->get();
-        $labs = Lab::all(); // Mengambil data lab
+        $labs = Lab::all();
 
         return view('guest.peminjaman', compact('peminjamans', 'labs'));
     }
@@ -44,13 +47,24 @@ class PeminjamanController extends Controller
             'keperluan.required'      => 'Keperluan wajib diisi!',
         ]);
 
-        Peminjaman::create([
+        $peminjaman = Peminjaman::create([
             'lab_id'         => $request->lab_id,
             'nama_peminjam'  => $request->nama_peminjam,
             'tanggal_pinjam' => $request->tanggal_pinjam,
             'keperluan'      => $request->keperluan,
             'status'         => 'Pending',
         ]);
+
+        $peminjaman->load('lab');
+
+        // Kirim Email Notifikasi Pengajuan Peminjaman Lab (Kondisi Custom)
+        if (Auth::check() && Auth::user()->email) {
+            Mail::to(Auth::user()->email)->send(new PeminjamanNotifMail($peminjaman));
+        }
+
+        if (Auth::check() && Auth::user()->role === 'User') {
+            return redirect()->route('guest.peminjaman')->with('success', 'Pengajuan peminjaman berhasil dikirim dan notifikasi telah dikirim ke email Anda!');
+        }
 
         return redirect()->route('peminjaman.index')->with('success', 'Data peminjaman berhasil ditambahkan!');
     }

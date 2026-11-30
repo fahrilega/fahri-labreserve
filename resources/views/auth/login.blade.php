@@ -30,6 +30,10 @@
                             <input type="password" name="password" class="form-control form-control-user" placeholder="Password" required>
                         </div>
                         <button type="submit" class="btn btn-primary btn-user btn-block">Login</button>
+                        <hr>
+                        <a href="{{ route('google.login') }}" class="btn btn-google btn-user btn-block">
+                            <i class="fab fa-google fa-fw"></i> Login dengan Google
+                        </a>
                     </form>
                     <hr>
                     <div class="text-center">
