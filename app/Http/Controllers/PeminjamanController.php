@@ -19,13 +19,13 @@ class PeminjamanController extends Controller
     }
 
     // Menampilkan daftar peminjaman di Halaman Guest (Kebutuhan Partial View)
-    public function guestIndex()
-    {
-        $peminjamans = Peminjaman::with('lab')->latest()->get();
-        $labs = Lab::all();
+   public function guestIndex()
+{
+    $peminjamans = Peminjaman::with('lab')->latest()->get();
+    $labs = Lab::with('images')->get();
 
-        return view('guest.peminjaman', compact('peminjamans', 'labs'));
-    }
+    return view('guest.peminjaman', compact('peminjamans', 'labs'));
+}
 
     public function create()
     {

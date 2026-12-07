@@ -15,4 +15,9 @@ class Lab extends Model
         'kapasitas',
         'fasilitas',
     ];
+
+    public function images()
+    {
+        return $this->hasMany(LabImage::class);
+    }
 }

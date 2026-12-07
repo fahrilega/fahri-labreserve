@@ -48,3 +48,10 @@ Route::middleware(['auth', 'role:User'])->group(function () {
     Route::post('/guest/peminjaman', [PeminjamanController::class, 'store'])->name('guest.peminjaman.store');
     Route::get('/guest/users', [UserController::class, 'guestIndex'])->name('guest.users');
 });
+
+
+// Halaman Profil User (Untuk Semua Role yang Login)
+Route::middleware('auth')->group(function () {
+    Route::get('/profile', [UserController::class, 'editProfile'])->name('profile.edit');
+    Route::put('/profile', [UserController::class, 'updateProfile'])->name('profile.update');
+});

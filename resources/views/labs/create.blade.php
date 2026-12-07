@@ -1,55 +1,55 @@
-<!DOCTYPE html>
-<html lang="id">
-<head>
-    <meta charset="UTF-8">
-    <title>Tambah Laboratorium</title>
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
-</head>
-<body class="bg-light p-5">
-    <div class="container" style="max-width: 600px;">
-        <div class="card shadow-sm p-4">
-            <h3 class="mb-4 text-primary">Tambah Data Lab</h3>
+@extends('layouts.app')
 
-            <!-- Alert Flash Data Success -->
-            @if(session('success'))
-                <div class="alert alert-success alert-dismissible fade show" role="alert">
-                    {{ session('success') }}
-                </div>
-            @endif
+@section('title', 'Tambah Laboratorium')
 
-            <form action="{{ route('labs.store') }}" method="POST">
+@section('content')
+<div class="container my-4" style="max-width: 650px;">
+    <div class="card shadow mb-4">
+        <div class="card-header py-3 bg-primary text-white">
+            <h6 class="m-0 font-weight-bold"><i class="fas fa-flask mr-2"></i>Tambah Data Lab</h6>
+        </div>
+        <div class="card-body">
+            <form action="{{ route('labs.store') }}" method="POST" enctype="multipart/form-data">
                 @csrf
 
-                <!-- Input Nama Lab -->
-                <div class="mb-3">
-                    <label class="form-label font-weight-bold">Nama Laboratorium</label>
+                <div class="form-group mb-3">
+                    <label class="font-weight-bold">Nama Laboratorium</label>
                     <input type="text" name="nama_lab" class="form-control @error('nama_lab') is-invalid @enderror" value="{{ old('nama_lab') }}" placeholder="Contoh: Lab Jaringan">
                     @error('nama_lab')
                         <div class="invalid-feedback">{{ $message }}</div>
                     @enderror
                 </div>
 
-                <!-- Input Kapasitas -->
-                <div class="mb-3">
-                    <label class="form-label font-weight-bold">Kapasitas (Unit / Orang)</label>
-                    <input type="text" name="kapasitas" class="form-control @error('kapasitas') is-invalid @enderror" value="{{ old('kapasitas') }}" placeholder="Contoh: 30">
+                <div class="form-group mb-3">
+                    <label class="font-weight-bold">Kapasitas (Unit / Orang)</label>
+                    <input type="number" name="kapasitas" class="form-control @error('kapasitas') is-invalid @enderror" value="{{ old('kapasitas') }}" placeholder="Contoh: 30">
                     @error('kapasitas')
                         <div class="invalid-feedback">{{ $message }}</div>
                     @enderror
                 </div>
 
-                <!-- Input Fasilitas -->
-                <div class="mb-3">
-                    <label class="form-label font-weight-bold">Fasilitas</label>
+                <div class="form-group mb-3">
+                    <label class="font-weight-bold">Fasilitas</label>
                     <textarea name="fasilitas" class="form-control @error('fasilitas') is-invalid @enderror" rows="3" placeholder="Contoh: PC Spec Tinggi, AC, Proyektor">{{ old('fasilitas') }}</textarea>
                     @error('fasilitas')
                         <div class="invalid-feedback">{{ $message }}</div>
                     @enderror
                 </div>
 
-                <button type="submit" class="btn btn-primary w-100">Simpan Data</button>
+                <div class="form-group mb-4">
+                    <label class="font-weight-bold">Foto Ruangan Lab (Bisa Pilih Lebih dari 1 Gambar)</label>
+                    <input type="file" name="images[]" class="form-control-file @error('images.*') is-invalid @enderror" multiple accept="image/*">
+                    <small class="form-text text-muted">Tahan tombol Ctrl saat memilih gambar untuk mengunggah beberapa foto sekaligus.</small>
+                    @error('images.*')
+                        <div class="text-danger small mt-1">{{ $message }}</div>
+                    @enderror
+                </div>
+
+                <button type="submit" class="btn btn-primary btn-block">
+                    <i class="fas fa-save mr-1"></i> Simpan Data Lab
+                </button>
             </form>
         </div>
     </div>
-</body>
-</html>
+</div>
+@endsection

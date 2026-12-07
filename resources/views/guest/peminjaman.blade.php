@@ -3,13 +3,13 @@
 @section('title', 'Form Pengajuan Peminjaman Lab')
 
 @section('content')
-<div class="container my-4" style="max-width: 700px;">
+<div class="container my-4" style="max-width: 850px;">
     <div class="card shadow mb-4">
         <div class="card-header py-3 bg-primary text-white">
             <h6 class="m-0 font-weight-bold"><i class="fas fa-calendar-plus mr-2"></i>Form Pengajuan Peminjaman Lab</h6>
         </div>
         <div class="card-body">
-            <form action="{{ route('peminjaman.store') }}" method="POST">
+            <form action="{{ route('guest.peminjaman.store') }}" method="POST">
                 @csrf
 
                 <!-- Nama Peminjam -->
@@ -60,6 +60,34 @@
                     <i class="fas fa-paper-plane mr-1"></i> Kirim Pengajuan
                 </button>
             </form>
+        </div>
+    </div>
+
+    <!-- Galeri Fasilitas Laboratorium (Multiple File Upload Output) -->
+    <div class="card shadow mb-4">
+        <div class="card-header py-3 bg-white">
+            <h6 class="m-0 font-weight-bold text-primary"><i class="fas fa-images mr-2"></i>Galeri Fasilitas Laboratorium</h6>
+        </div>
+        <div class="card-body">
+            <div class="row">
+                @forelse($labs as $lab)
+                    <div class="col-md-6 mb-3">
+                        <div class="border rounded p-3 h-100">
+                            <h6 class="font-weight-bold text-dark mb-1">{{ $lab->nama_lab }}</h6>
+                            <p class="small text-muted mb-2">Kapasitas: {{ $lab->kapasitas }} Orang | {{ $lab->fasilitas }}</p>
+                            <div class="d-flex flex-wrap">
+                                @forelse($lab->images as $img)
+                                    <img src="{{ asset('storage/' . $img->image_path) }}" alt="{{ $lab->nama_lab }}" class="rounded mr-2 mb-2 border" style="width: 90px; height: 68px; object-fit: cover;">
+                                @empty
+                                    <span class="text-muted small">Belum ada foto lab.</span>
+                                @endforelse
+                            </div>
+                        </div>
+                    </div>
+                @empty
+                    <div class="col-12 text-center text-muted py-2">Belum ada data laboratorium.</div>
+                @endforelse
+            </div>
         </div>
     </div>
 </div>

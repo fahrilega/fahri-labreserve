@@ -12,13 +12,25 @@
     <!-- Divider -->
     <hr class="sidebar-divider my-0">
 
-    <!-- Info User & Role yang Sedang Login -->
+    <!-- Info User, Foto Profil & Role yang Sedang Login -->
     @auth
     <div class="px-3 py-3 text-center text-white">
+        @if(Auth::user()->photo)
+            <img src="{{ asset('storage/' . Auth::user()->photo) }}" alt="Foto Profil" class="rounded-circle mb-2 border border-white shadow-sm" style="width: 65px; height: 65px; object-fit: cover;">
+        @else
+            <div class="rounded-circle bg-white text-primary d-inline-flex align-items-center justify-content-center mb-2 shadow-sm" style="width: 65px; height: 65px; font-size: 26px;">
+                <i class="fas fa-user"></i>
+            </div>
+        @endif
         <div class="small font-weight-bold text-truncate">{{ Auth::user()->name }}</div>
         <span class="badge badge-light text-primary mt-1 px-2 py-1">
             <i class="fas fa-user-tag mr-1"></i> Role: {{ Auth::user()->role }}
         </span>
+        <div class="mt-2">
+            <a href="{{ route('profile.edit') }}" class="btn btn-outline-light btn-sm py-0 px-2" style="font-size: 11px;">
+                <i class="fas fa-camera mr-1"></i> Ubah Foto
+            </a>
+        </div>
     </div>
     <hr class="sidebar-divider my-0">
     @endauth
