@@ -7,15 +7,9 @@
     <!-- Template SB Admin 2 & FontAwesome -->
     <link href="{{ asset('vendor/fontawesome-free/css/all.min.css') }}" rel="stylesheet">
     <link href="{{ asset('css/sb-admin-2.min.css') }}" rel="stylesheet">
-    <style>
-        .bg-gradient-custom {
-            background: linear-gradient(135deg, #4e73df 10%, #224abe 100%);
-        }
-        .hero-section {
-            border-radius: 15px;
-            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
-        }
-    </style>
+    @if(file_exists(public_path('hot')) || file_exists(public_path('build/manifest.json')))
+        @vite(['resources/css/custom.css', 'resources/js/app.js'])
+    @endif
 </head>
 <body class="bg-light d-flex flex-column min-vh-100">
 
