@@ -10,6 +10,7 @@
 
 <div class="card shadow mb-4">
     <div class="card-body">
+        <x-search-form placeholder="Cari peminjam / keperluan" :statuses="['Pending','Disetujui','Ditolak']" />
         <div class="table-responsive">
             <table class="table table-bordered text-sm" width="100%">
                 <thead class="thead-light">
@@ -26,19 +27,13 @@
                 <tbody>
                     @forelse($peminjamans as $p)
                         <tr>
-                            <td>{{ $loop->iteration }}</td>
+                            <td>{{ $peminjamans->firstItem() + $loop->index }}</td>
                             <td>{{ $p->nama_peminjam }}</td>
                             <td>{{ $p->lab->nama_lab ?? '-' }}</td>
                             <td>{{ $p->tanggal_pinjam }}</td>
                             <td>{{ $p->keperluan }}</td>
                             <td>
-                                @if($p->status == 'Disetujui')
-                                    <span class="badge badge-success">Disetujui</span>
-                                @elseif($p->status == 'Ditolak')
-                                    <span class="badge badge-danger">Ditolak</span>
-                                @else
-                                    <span class="badge badge-warning">Pending</span>
-                                @endif
+                                <x-status-badge :status="$p->status" />
                             </td>
                             <td>
                                 <!-- Tombol ACC/Reject untuk Admin -->
@@ -71,6 +66,7 @@
                 </tbody>
             </table>
         </div>
+        {{ $peminjamans->links('pagination::bootstrap-4') }}
     </div>
 </div>
 @endsection

@@ -12,16 +12,46 @@ use Illuminate\Support\Facades\Mail;
 class PeminjamanController extends Controller
 {
     // Menampilkan daftar peminjaman di Halaman Admin
-    public function index()
+    // Search + Filter status + Pagination
+    public function index(Request $request)
     {
-        $peminjamans = Peminjaman::with('lab')->latest()->get();
+        $peminjamans = Peminjaman::with('lab')
+            ->when($request->search, function ($query, $search) {
+                $query->where(function ($q) use ($search) {
+                    $q->where('nama_peminjam', 'like', "%{$search}%")
+                      ->orWhere('keperluan', 'like', "%{$search}%");
+                });
+            })
+            ->when($request->status, fn ($query, $status) => $query->where('status', $status))
+            ->latest()
+            ->paginate(10)
+            ->withQueryString();
+
         return view('admin.peminjaman.index', compact('peminjamans'));
+    }
+
+    // ACC / Tolak peminjaman (Admin)
+    public function updateStatus(Request $request, $id)
+    {
+        $request->validate([
+            'status' => 'required|in:Pending,Disetujui,Ditolak',
+        ]);
+
+        $peminjaman = Peminjaman::findOrFail($id);
+        $peminjaman->update(['status' => $request->status]);
+
+        return redirect()->route('peminjaman.index')
+            ->with('success', "Status peminjaman diubah menjadi {$request->status}.");
     }
 
     // Menampilkan daftar peminjaman di Halaman Guest (Kebutuhan Partial View)
    public function guestIndex()
 {
-    $peminjamans = Peminjaman::with('lab')->latest()->get();
+    // User hanya melihat peminjamannya sendiri
+    $peminjamans = Peminjaman::with('lab')
+        ->where('user_id', Auth::id())
+        ->latest()
+        ->paginate(5);
     $labs = Lab::with('images')->get();
 
     return view('guest.peminjaman', compact('peminjamans', 'labs'));
@@ -49,6 +79,7 @@ class PeminjamanController extends Controller
 
         $peminjaman = Peminjaman::create([
             'lab_id'         => $request->lab_id,
+            'user_id'        => Auth::id(),
             'nama_peminjam'  => $request->nama_peminjam,
             'tanggal_pinjam' => $request->tanggal_pinjam,
             'keperluan'      => $request->keperluan,
