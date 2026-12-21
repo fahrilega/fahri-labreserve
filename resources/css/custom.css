@@ -1,0 +1,9 @@
+/* CSS kustom aplikasi (dimuat lewat Vite). Sengaja tanpa Tailwind agar tidak bentrok dengan SB Admin 2 / Bootstrap. */
+.bg-gradient-custom {
+    background: linear-gradient(135deg, #4e73df 10%, #224abe 100%);
+}
+
+.hero-section {
+    border-radius: 15px;
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+}
