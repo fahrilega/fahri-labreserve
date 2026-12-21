@@ -91,4 +91,5 @@
         </div>
     </div>
 </div>
+@include('guest._riwayat')
 @endsection

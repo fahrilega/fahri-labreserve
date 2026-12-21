@@ -26,24 +26,15 @@
 
                 <!-- Content Utama -->
                 <div class="container-fluid">
-                    <!-- Alert Success -->
+                    <!-- Flash Data (Blade Component) -->
                     @if(session('success'))
-                        <div class="alert alert-success alert-dismissible fade show" role="alert">
-                            {{ session('success') }}
-                            <button type="button" class="close" data-dismiss="alert" aria-label="Close">
-                                <span aria-hidden="true">&times;</span>
-                            </button>
-                        </div>
+                        <x-alert type="success">{{ session('success') }}</x-alert>
                     @endif
-
-                    <!-- Alert Global Error -->
+                    @if(session('error'))
+                        <x-alert type="danger">{{ session('error') }}</x-alert>
+                    @endif
                     @if($errors->any())
-                        <div class="alert alert-danger alert-dismissible fade show" role="alert">
-                            <strong>Terjadi kesalahan!</strong> Silakan periksa kembali inputan Anda.
-                            <button type="button" class="close" data-dismiss="alert" aria-label="Close">
-                                <span aria-hidden="true">&times;</span>
-                            </button>
-                        </div>
+                        <x-alert type="danger"><strong>Terjadi kesalahan!</strong> Silakan periksa kembali inputan Anda.</x-alert>
                     @endif
 
                     @yield('content')
