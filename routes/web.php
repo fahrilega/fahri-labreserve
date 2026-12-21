@@ -35,10 +35,11 @@ Route::post('/logout', [AuthController::class, 'logout'])->middleware('auth')->n
 
 // Halaman Khusus Role: Admin
 Route::middleware(['auth', 'role:Admin'])->group(function () {
-    Route::get('/dashboard', [LabController::class, 'index'])->name('admin.dashboard');
-    Route::resource('labs', LabController::class);
-    Route::resource('users', UserController::class);
-    Route::resource('peminjaman', PeminjamanController::class);
+    Route::get('/dashboard', [LabController::class, 'dashboard'])->name('admin.dashboard');
+    Route::delete('/lab-images/{image}', [LabController::class, 'destroyImage'])->name('labs.images.destroy');
+    Route::resource('labs', LabController::class)->except(['show']);
+    Route::resource('users', UserController::class)->except(['show']);
+    Route::resource('peminjaman', PeminjamanController::class)->only(['index', 'create', 'store', 'destroy']);
     Route::patch('/peminjaman/{id}/status', [PeminjamanController::class, 'updateStatus'])->name('peminjaman.updateStatus');
 });
 

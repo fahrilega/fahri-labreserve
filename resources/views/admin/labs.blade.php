@@ -17,6 +17,7 @@
         </a>
     </div>
     <div class="card-body">
+        <x-search-form placeholder="Cari nama lab / fasilitas" />
         <div class="table-responsive">
             <table class="table table-bordered text-sm" width="100%" cellspacing="0">
                 <thead class="thead-light">
@@ -27,12 +28,13 @@
                         <th>Lokasi</th>
                         <th>Fasilitas</th>
                         <th>Foto Lab</th>
+                        <th width="15%">Aksi</th>
                     </tr>
                 </thead>
                 <tbody>
                     @forelse($labs as $lab)
                         <tr>
-                            <td>{{ $loop->iteration }}</td>
+                            <td>{{ $labs->firstItem() + $loop->index }}</td>
                             <td>{{ $lab->nama_lab }}</td>
                             <td>{{ $lab->kapasitas }} Orang</td>
                             <td>{{ $lab->lokasi ?? 'Gedung Utama' }}</td>
@@ -44,15 +46,24 @@
                                     <span class="text-muted small">Belum ada foto</span>
                                 @endforelse
                             </td>
+                            <td>
+                                <a href="{{ route('labs.edit', $lab->id) }}" class="btn btn-sm btn-warning" title="Edit"><i class="fas fa-edit"></i></a>
+                                <form action="{{ route('labs.destroy', $lab->id) }}" method="POST" class="d-inline" onsubmit="return confirm('Hapus lab ini beserta fotonya?')">
+                                    @csrf
+                                    @method('DELETE')
+                                    <button class="btn btn-sm btn-danger" title="Hapus"><i class="fas fa-trash"></i></button>
+                                </form>
+                            </td>
                         </tr>
                     @empty
                         <tr>
-                            <td colspan="6" class="text-center text-muted py-3">Belum ada data laboratorium.</td>
+                            <td colspan="7" class="text-center text-muted py-3">Belum ada data laboratorium.</td>
                         </tr>
                     @endforelse
                 </tbody>
             </table>
         </div>
+        {{ $labs->links('pagination::bootstrap-4') }}
     </div>
 </div>
 @endsection
